@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageGuard SaaS | Compliance & Security Enterprise</title>
+    <meta name="description" content="Solução enterprise para compliance LGPD, segurança jurídica e proteção de ativos digitais. Proteção automatizada para empresas.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="PageGuard SaaS | Enterprise Security">
+    <meta property="og:description" content="Proteção jurídica e compliance automatizada para negócios digitais">
+    <meta property="og:image" content="https://pageguard.com/og-enterprise.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Cores Enterprise - Profissionais e Sérias */
+            --dark-navy: #0f172a;
+            --navy: #1e293b;
+            --slate: #334155;
+            --slate-light: #64748b;
+            --slate-very-light: #f1f5f9;
+            
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #dbeafe;
+            
+            --secondary: #10b981;
+            --secondary-dark: #059669;
+            
+            --accent: #8b5cf6;
+            --accent-dark: #7c3aed;
+            
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            
+            --white: #ffffff;
+            --black: #000000;
+            
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'IBM Plex Sans', 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--slate);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--dark-navy);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+        }
+        
+        h3 {
+            font-size: 1.75rem;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--slate-very-light);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark-navy);
+        }
+        
+        .logo-text span {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--slate);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect width="800" height="800" fill="%230f172a" opacity="0.02"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--slate-light);
+        }
+        
+        /* Features */
+        .section-padding {
+            padding: 6rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--slate-light);
+            margin-top: 1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--slate-very-light);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+        
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-light), white);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.8rem;
+            border: 1px solid var(--slate-very-light);
+        }
+        
+        /* Plans */
+        .plans-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .plan-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s;
+            border: 1px solid var(--slate-very-light);
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .plan-card.enterprise {
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+        
+        .enterprise-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.5rem 2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+        
+        .plan-header {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-bottom: 1px solid var(--slate-very-light);
+        }
+        
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--slate-light);
+            font-weight: 400;
+        }
+        
+        .plan-features {
+            padding: 2.5rem;
+        }
+        
+        .plan-features ul {
+            list-style: none;
+        }
+        
+        .plan-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--slate-very-light);
+            display: flex;
+            align-items: center;
+        }
+        
+        .plan-features li i {
+            color: var(--success);
+            margin-right: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--slate-very-light);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--slate-very-light));
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: var(--slate);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Contact */
+        .contact-section {
+            background: var(--dark-navy);
+            color: white;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .contact-info {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+        
+        .whatsapp-btn {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-navy);
+            color: white;
+            padding: 5rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        Page<span>Guard</span>
+                    </div>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#solutions" class="active">Soluções</a>
+                    <a href="#features">Funcionalidades</a>
+                    <a href="#pricing">Planos</a>
+                    <a href="#clients">Clientes</a>
+                    <a href="#contact">Contato</a>
+                </div>
+                
+                <a href="https://wa.me/553199224608?text=Olá! Gostaria de uma demonstração do PageGuard" 
+                   class="btn btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Demo Gratuita
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                    <span class="hero-badge">Solução Enterprise</span>
+                    <h1>Proteção Jurídica Automatizada para Negócios Digitais</h1>
+                    <p style="font-size: 1.2rem; margin: 1.5rem 0 2rem; color: var(--slate);">
+                        Garanta compliance LGPD, proteja-se de processos e mantenha seu site seguro 
+                        com nossa plataforma enterprise de monitoramento jurídico automatizado.
+                    </p>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 2.5rem;">
+                        <a href="#pricing" class="btn btn-primary">
+                            <i class="fas fa-rocket"></i> Ver Planos Enterprise
+                        </a>
+                        <a href="https://wa.me/553199224608?text=Olá! Quero uma consultoria personalizada" 
+                           class="btn btn-secondary" target="_blank">
+                            <i class="fas fa-calendar-check"></i> Agendar Consultoria
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <div style="background: white; padding: 2.5rem; border-radius: 20px; box-shadow: var(--shadow-xl);">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">
+                            <i class="fas fa-chart-bar"></i> Resultados Comprovados
+                        </h3>
+                        
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">+250</div>
+                                <div class="stat-label">Empresas Protegidas</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">R$ 2.1M</div>
+                                <div class="stat-label">Em Multas Evitadas</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">99.8%</div>
+                                <div class="stat-label">Satisfação Clientes</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--slate-very-light);">
+                            <p style="font-size: 0.9rem; color: var(--slate-light);">
+                                <i class="fas fa-shield-check" style="color: var(--success);"></i>
+                                Certificado ANPD Compliant
+                            </p>
+                            <p style="font-size: 0.9rem; color: var(--slate-light); margin-top: 0.5rem;">
+                                <i class="fas fa-lock" style="color: var(--primary);"></i>
+                                Segurança de Dados Nível Enterprise
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions -->
+    <section id="solutions" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Soluções Enterprise para Compliance Digital</h2>
+                <p>Proteção jurídica completa para empresas que operam no ambiente digital</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Compliance LGPD Enterprise</h3>
+                    <p>Solução completa para conformidade com a Lei Geral de Proteção de Dados, incluindo DPO virtual, relatórios de impacto e gestão de consentimentos.</p>
+                    <ul style="margin-top: 1rem; color: var(--slate-light); font-size: 0.95rem;">
+                        <li>• Mapeamento de dados automatizado</li>
+                        <li>• Relatórios para auditoria ANPD</li>
+                        <li>• Treinamento de equipe</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-copyright"></i>
+                    </div>
+                    <h3>Gestão de Propriedade Intelectual</h3>
+                    <p>Monitoramento e proteção de ativos digitais, direitos autorais, marcas registradas e conteúdo exclusivo contra violações e uso indevido.</p>
+                    <ul style="margin-top: 1rem; color: var(--slate-light); font-size: 0.95rem;">
+                        <li>• Scanner de imagens protegidas</li>
+                        <li>• Monitoramento de plágio</li>
+                        <li>• Ações de remediação automática</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Documentação Jurídica Automatizada</h3>
+                    <p>Geração, gestão e atualização automática de todos os documentos jurídicos necessários para operação digital segura.</p>
+                    <ul style="margin-top: 1rem; color: var(--slate-light); font-size: 0.95rem;">
+                        <li>• Contratos personalizados</li>
+                        <li>• Termos de uso específicos</li>
+                        <li>• Políticas atualizadas em tempo real</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="https://wa.me/553199224608?text=Olá! Gostaria de ver uma demonstração das soluções enterprise" 
+                   class="btn btn-primary" style="padding: 1rem 3rem;" target="_blank">
+                    <i class="fas fa-video"></i> Agendar Demonstração
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section-padding" style="background: var(--slate-very-light);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Funcionalidades Avançadas</h2>
+                <p>Tecnologia de ponta para proteção jurídica empresarial</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                <div>
+                    <div style="background: white; padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">
+                            <i class="fas fa-search" style="margin-right: 0.5rem;"></i>
+                            Monitoramento 24/7
+                        </h4>
+                        <p>Escaneamento contínuo de vulnerabilidades jurídicas com alertas em tempo real.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">
+                            <i class="fas fa-robot" style="margin-right: 0.5rem;"></i>
+                            Automação Completa
+                        </h4>
+                        <p>Correções automáticas sem necessidade de intervenção manual.</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div style="background: white; padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">
+                            <i class="fas fa-chart-network" style="margin-right: 0.5rem;"></i>
+                            Dashboard Enterprise
+                        </h4>
+                        <p>Painel de controle completo com métricas, relatórios e analytics.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">
+                            <i class="fas fa-user-shield" style="margin-right: 0.5rem;"></i>
+                            Suporte Especializado
+                        </h4>
+                        <p>Time de especialistas em direito digital disponível 12h/dia.</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div style="background: white; padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">
+                            <i class="fas fa-sync-alt" style="margin-right: 0.5rem;"></i>
+                            Atualizações Automáticas
+                        </h4>
+                        <p>Sempre atualizado com as últimas legislações e jurisprudências.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">
+                            <i class="fas fa-project-diagram" style="margin-right: 0.5rem;"></i>
+                            Integração Total
+                        </h4>
+                        <p>Conecta com seus sistemas existentes via API.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section-padding plans-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Planos Enterprise</h2>
+                <p>Soluções escaláveis para empresas de todos os tamanhos</p>
+            </div>
+            
+            <div class="plans-grid">
+                <!-- Plano Professional -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-name">PROFESSIONAL</div>
+                        <div class="plan-price">R$ 297<span>/ano</span></div>
+                        <p style="color: var(--slate-light);">Para empresas em crescimento</p>
+                    </div>
+                    
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Até 3 websites</li>
+                            <li><i class="fas fa-check"></i> Monitoramento semanal</li>
+                            <li><i class="fas fa-check"></i> Compliance LGPD básico</li>
+                            <li><i class="fas fa-check"></i> Documentos essenciais</li>
+                            <li><i class="fas fa-check"></i> Suporte por email</li>
+                            <li><i class="fas fa-check"></i> Relatórios mensais</li>
+                            <li><i class="fas fa-check"></i> Certificado de conformidade</li>
+                        </ul>
+                        
+                        <a href="https://wa.me/553199224608?text=Olá! Quero o Plano Professional de R$297" 
+                           class="btn btn-secondary" style="width: 100%; margin-top: 2rem;">
+                            <i class="fab fa-whatsapp"></i> Contratar Professional
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Plano Business (Enterprise) -->
+                <div class="plan-card enterprise">
+                    <div class="enterprise-badge">RECOMENDADO</div>
+                    
+                    <div class="plan-header">
+                        <div class="plan-name">BUSINESS</div>
+                        <div class="plan-price">R$ 457<span>/ano</span></div>
+                        <p style="color: var(--slate-light);">Para negócios estabelecidos</p>
+                    </div>
+                    
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> <strong>Tudo do Professional +</strong></li>
+                            <li><i class="fas fa-check"></i> Até 10 websites</li>
+                            <li><i class="fas fa-check"></i> Monitoramento diário</li>
+                            <li><i class="fas fa-check"></i> Compliance LGPD completo</li>
+                            <li><i class="fas fa-check"></i> Gestão de propriedade intelectual</li>
+                            <li><i class="fas fa-check"></i> Dashboard avançado</li>
+                            <li><i class="fas fa-check"></i> Suporte 8h/dia (WhatsApp)</li>
+                            <li><i class="fas fa-check"></i> Relatórios personalizados</li>
+                            <li><i class="fas fa-check"></i> API de integração</li>
+                        </ul>
+                        
+                        <a href="https://wa.me/553199224608?text=Olá! Quero o Plano Business de R$457" 
+                           class="btn btn-primary" style="width: 100%; margin-top: 2rem;">
+                            <i class="fab fa-whatsapp"></i> Contratar Business
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Plano Enterprise Plus -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-name">ENTERPRISE PLUS</div>
+                        <div class="plan-price">R$ 597<span>/ano</span></div>
+                        <p style="color: var(--slate-light);">Para corporações e agências</p>
+                    </div>
+                    
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> <strong>Tudo do Business +</strong></li>
+                            <li><i class="fas fa-check"></i> Websites ilimitados</li>
+                            <li><i class="fas fa-check"></i> Monitoramento em tempo real</li>
+                            <li><i class="fas fa-check"></i> DPO virtual incluído</li>
+                            <li><i class="fas fa-check"></i> White-label completo</li>
+                            <li><i class="fas fa-check"></i> Consultoria mensal (2h)</li>
+                            <li><i class="fas fa-check"></i> Suporte 24/7 prioritário</li>
+                            <li><i class="fas fa-check"></i> Auditorias trimestrais</li>
+                            <li><i class="fas fa-check"></i> Treinamento para equipe</li>
+                        </ul>
+                        
+                        <a href="https://wa.me/553199224608?text=Olá! Quero o Plano Enterprise Plus de R$597" 
+                           class="btn btn-secondary" style="width: 100%; margin-top: 2rem;">
+                            <i class="fab fa-whatsapp"></i> Falar com Executivo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 4rem;">
+                <p style="color: var(--slate-light); margin-bottom: 1rem;">Precisa de um plano personalizado para sua empresa?</p>
+                <a href="https://wa.me/553199224608?text=Olá! Preciso de um plano personalizado para minha empresa" 
+                   class="btn btn-whatsapp" style="padding: 1rem 2.5rem;">
+                    <i class="fas fa-headset"></i> Solicitar Proposta Personalizada
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="clients" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cases de Sucesso</h2>
+                <p>Empresas que confiam na nossa proteção jurídica</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0;">Carlos Eduardo Silva</h4>
+                            <p style="color: var(--slate-light); margin: 0; font-size: 0.9rem;">CEO - E-commerce de Cosméticos</p>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Recebemos uma notificação extrajudicial por uso indevido de imagens. Com o PageGuard, identificamos todas as violações e implementamos correções automáticas. Economizamos aproximadamente R$ 8.500 em custos advocatícios e multas."
+                    </p>
+                    <div style="display: flex; align-items: center; color: var(--warning);">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span style="margin-left: 0.5rem; color: var(--slate-light); font-size: 0.9rem;">5.0</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0;">Mariana Costa Santos</h4>
+                            <p style="color: var(--slate-light); margin: 0; font-size: 0.9rem;">Diretora - Agência Digital</p>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Como agência, gerenciamos mais de 25 sites de clientes. O PageGuard nos proporciona segurança jurídica completa e relatórios que apresentamos em reuniões de board. O suporte especializado é diferencial."
+                    </p>
+                    <div style="display: flex; align-items: center; color: var(--warning);">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span style="margin-left: 0.5rem; color: var(--slate-light); font-size: 0.9rem;">5.0</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0;">Roberto Mendes Almeida</h4>
+                            <p style="color: var(--slate-light); margin: 0; font-size: 0.9rem;">Consultor Financeiro Sênior</p>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "A preocupação com multas da LGPD era constante. Implementamos o PageGuard e em 48 horas estávamos 100% compliant. A plataforma paga-se rapidamente com a tranquilidade e segurança jurídica proporcionada."
+                    </p>
+                    <div style="display: flex; align-items: center; color: var(--warning);">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span style="margin-left: 0.5rem; color: var(--slate-light); font-size: 0.9rem;">5.0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <div style="display: inline-flex; align-items: center; gap: 2rem; background: var(--slate-very-light); padding: 1.5rem 2.5rem; border-radius: 12px;">
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">4.9</div>
+                        <div style="color: var(--slate-light); font-size: 0.9rem;">Avaliação Média</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">98%</div>
+                        <div style="color: var(--slate-light); font-size: 0.9rem;">Retenção de Clientes</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">24h</div>
+                        <div style="color: var(--slate-light); font-size: 0.9rem;">Tempo Médio Resolução</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <h2 style="color: white; margin-bottom: 1.5rem;">Fale com Nossa Equipe</h2>
+                    <p style="color: #cbd5e1; margin-bottom: 2rem;">
+                        Temos especialistas prontos para entender suas necessidades e apresentar 
+                        a solução ideal para seu negócio.
+                    </p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: white; margin-bottom: 0.25rem;">Email</h4>
+                                <a href="mailto:pageguardsaas@gmail.com" style="color: #cbd5e1; text-decoration: none;">
+                                    pageguardsaas@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: white; margin-bottom: 0.25rem;">WhatsApp</h4>
+                                <a href="https://wa.me/553199224608" style="color: #cbd5e1; text-decoration: none;">
+                                    +55 (31) 9922-4608
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: white; margin-bottom: 0.25rem;">Escritório</h4>
+                                <p style="color: #cbd5e1; margin: 0;">
+                                    Belo Horizonte, Minas Gerais<br>
+                                    Av. do Contorno, 8000 - Sala 1501
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div style="background: rgba(255, 255, 255, 0.05); padding: 2.5rem; border-radius: 16px;">
+                        <h3 style="color: white; margin-bottom: 1.5rem;">Agende uma Demonstração</h3>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <p style="color: #cbd5e1; margin-bottom: 1rem;">
+                                <i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>
+                                Análise personalizada do seu caso
+                            </p>
+                            <p style="color: #cbd5e1; margin-bottom: 1rem;">
+                                <i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>
+                                Proposta comercial detalhada
+                            </p>
+                            <p style="color: #cbd5e1;">
+                                <i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>
+                                Implementação assistida
+                            </p>
+                        </div>
+                        
+                        <a href="https://wa.me/553199224608?text=Olá! Gostaria de agendar uma demonstração do PageGuard" 
+                           class="btn btn-whatsapp" style="width: 100%; padding: 1rem;">
+                            <i class="fab fa-whatsapp"></i> Agendar Demonstração via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">PageGuard</div>
+                    <p style="color: #cbd5e1; margin-bottom: 1.5rem;">
+                        Solução enterprise de proteção jurídica e compliance automatizada para negócios digitais.
+                    </p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: #cbd5e1; font-size: 1.2rem;">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" style="color: #cbd5e1; font-size: 1.2rem;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" style="color: #cbd5e1; font-size: 1.2rem;">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Produto</h4>
+                    <ul>
+                        <li><a href="#solutions">Soluções</a></li>
+                        <li><a href="#features">Funcionalidades</a></li>
+                        <li><a href="#pricing">Planos</a></li>
+                        <li><a href="#clients">Cases</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Carreiras</a></li>
+                        <li><a href="#">Parcerias</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Jurídico</h4>
+                    <ul>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">LGPD</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 PageGuard SaaS. Todos os direitos reservados.</p>
+                <p style="margin-top: 0.5rem;">• Belo Horizonte/MG</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/553199224608?text=Olá! Gostaria de mais informações sobre o PageGuard" 
+           class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Efeito de scroll no header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 1px 2px 0 rgb(0 0 0 / 0.05)';
+            }
+        });
+        
+        // Atualizar ano do copyright
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpan = document.querySelector('#current-year');
+            if(yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+        });
+    </script>
+</body>
+</html>
